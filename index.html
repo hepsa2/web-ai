@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Web AI</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+    }
+    #out {
+      white-space: pre-wrap;
+      margin-top: 20px;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>AI 聊天</h2>
+
+<textarea id="q" placeholder="输入你的问题"></textarea>
+<br><br>
+<button onclick="ask()">发送</button>
+
+<div id="out"></div>
+
+<script>
+async function ask() {
+  const q = document.getElementById("q").value;
+  const r = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: q })
+  });
+  const data = await r.json();
+  document.getElementById("out").textContent = data.reply;
+}
+</script>
+
+</body>
+</html>
+
